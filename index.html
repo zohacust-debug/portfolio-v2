@@ -381,6 +381,10 @@
         </div>
       </div>
       <div class="bot-head-tools">
+      <button type="button" class="bot-close bot-voice" id="botVoice" aria-label="Read answers aloud" aria-pressed="false" hidden>
+        <svg class="icon icon-voice-on" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>
+        <svg class="icon icon-voice-off" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 9.5l5 5M21.500 9.500l-5 5"/></svg>
+      </button>
       <button type="button" class="bot-close" id="botReset" aria-label="Start again">
         <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5"/></svg>
       </button>
@@ -394,6 +398,9 @@
     <form class="bot-form" id="botForm">
       <label class="sr-only" for="botInput" data-i18n="bot.inputLabel">Type your question</label>
       <input id="botInput" type="text" autocomplete="off" maxlength="200">
+      <button type="button" class="bot-mic" id="botMic" aria-label="Ask by voice" aria-pressed="false" hidden>
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+      </button>
       <button type="submit" class="bot-send" aria-label="Send">
         <svg class="icon flip-rtl" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l16-8-6 8 6 8-16-8z"/></svg>
       </button>
