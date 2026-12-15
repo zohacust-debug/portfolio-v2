@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Three small robots repairing a broken website">
+  <defs>
+    <g id="bot">
+      <path d="M0 -40v-12" stroke="#2E1526" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="0" cy="-56" r="6" fill="#EBC58E" stroke="#2E1526" stroke-width="3"/>
+      <rect x="-30" y="-40" width="60" height="44" rx="17" fill="#FBF3F0" stroke="#2E1526" stroke-width="3"/>
+      <rect x="-21" y="-31" width="42" height="26" rx="12" fill="#5B204A"/>
+      <ellipse cx="-9" cy="-19" rx="4" ry="5" fill="#EBC58E"/><ellipse cx="9" cy="-19" rx="4" ry="5" fill="#EBC58E"/>
+      <path d="M-6 -11c4 3 8 3 12 0" fill="none" stroke="#EBC58E" stroke-width="2.5" stroke-linecap="round"/>
+      <rect x="-22" y="6" width="44" height="34" rx="13" fill="#C5807C" stroke="#2E1526" stroke-width="3"/>
+      <circle cx="0" cy="23" r="5" fill="#EBC58E"/>
+      <path d="M-12 40v12M12 40v12" stroke="#2E1526" stroke-width="5" stroke-linecap="round"/>
+    </g>
+  </defs>
+
+  <rect width="640" height="400" fill="#4A1A3C"/>
+  <g fill="#5B204A"><circle cx="70" cy="70" r="46"/><circle cx="585" cy="330" r="70"/><circle cx="560" cy="60" r="22"/></g>
+  <g stroke="#EBC58E" stroke-width="3" stroke-linecap="round"><path d="M96 142v16M88 150h16"/><path d="M548 118v14M541 125h14"/><path d="M196 44v12M190 50h12"/></g>
+  <ellipse cx="320" cy="352" rx="250" ry="14" fill="#3D1433"/>
+
+  <!-- the website -->
+  <rect x="170" y="78" width="300" height="230" rx="16" fill="#FBF3F0" stroke="#2E1526" stroke-width="4"/>
+  <path d="M170 94a16 16 0 0 1 16-16h268a16 16 0 0 1 16 16v22H170z" fill="#EED3CB" stroke="#2E1526" stroke-width="4"/>
+  <circle cx="192" cy="97" r="5" fill="#C5807C"/><circle cx="210" cy="97" r="5" fill="#EBC58E"/><circle cx="228" cy="97" r="5" fill="#8FBF9A"/>
+  <rect x="252" y="89" width="150" height="16" rx="8" fill="#FBF3F0"/>
+  <rect x="192" y="136" width="120" height="14" rx="7" fill="#5B204A"/>
+  <rect x="192" y="160" width="150" height="9" rx="4.5" fill="#D9B8C4"/>
+  <rect x="192" y="177" width="126" height="9" rx="4.5" fill="#D9B8C4"/>
+  <rect x="192" y="206" width="78" height="78" rx="10" fill="#F6E1DC" stroke="#C5807C" stroke-width="3"/>
+  <path d="M202 266l18-22 14 14 12-16 16 24z" fill="#C5807C"/><circle cx="252" cy="226" r="7" fill="#EBC58E"/>
+  <rect x="284" y="212" width="60" height="9" rx="4.5" fill="#D9B8C4"/><rect x="284" y="230" width="46" height="9" rx="4.5" fill="#D9B8C4"/>
+  <!-- broken part: a loose block and a crack, being patched -->
+  <g transform="rotate(9 410 170)"><rect x="366" y="140" width="84" height="58" rx="9" fill="#FFFFFF" stroke="#A3262A" stroke-width="3" stroke-dasharray="7 6"/>
+    <path d="M408 152l16 28h-32z" fill="#EBC58E" stroke="#2E1526" stroke-width="3" stroke-linejoin="round"/><path d="M408 162v8" stroke="#2E1526" stroke-width="3" stroke-linecap="round"/><circle cx="408" cy="175" r="1.8" fill="#2E1526"/></g>
+  <path d="M470 222l-26 10 14 16-30 12 16 18-22 14 10 16" fill="none" stroke="#2E1526" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="rotate(-24 436 262)"><rect x="412" y="252" width="50" height="20" rx="10" fill="#EBC58E" stroke="#2E1526" stroke-width="3"/><path d="M430 257v10M437 257v10M444 257v10" stroke="#2E1526" stroke-width="2" stroke-linecap="round"/></g>
+  <!-- green tick: the part already fixed -->
+  <circle cx="356" cy="262" r="15" fill="#8FBF9A" stroke="#2E1526" stroke-width="3"/><path d="M349 262l5 5 9-10" fill="none" stroke="#2E1526" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- robot 1: wrench, left -->
+  <g transform="translate(104 292)"><use href="#bot"/>
+    <path d="M22 14c16-8 28-22 34-40" fill="none" stroke="#2E1526" stroke-width="6" stroke-linecap="round"/>
+    <g transform="translate(58 -32) rotate(28) scale(1.35)"><rect x="-4" y="-34" width="8" height="38" rx="3" fill="#EBC58E" stroke="#2E1526" stroke-width="3"/><path d="M-12 -48a12 12 0 1 0 24 0l-7 6h-10z" fill="#EBC58E" stroke="#2E1526" stroke-width="3" stroke-linejoin="round"/></g>
+    <path d="M-22 16c-10 4-16 12-16 22" fill="none" stroke="#2E1526" stroke-width="6" stroke-linecap="round"/></g>
+
+  <!-- robot 2: magnifying glass, right -->
+  <g transform="translate(540 292)"><use href="#bot"/>
+    <path d="M-22 14c-16-10-26-26-30-46" fill="none" stroke="#2E1526" stroke-width="6" stroke-linecap="round"/>
+    <g transform="translate(-56 -52)"><circle r="20" fill="#FBF3F0" fill-opacity=".55" stroke="#2E1526" stroke-width="4"/><circle r="20" fill="none" stroke="#EBC58E" stroke-width="2" stroke-dasharray="4 6"/><path d="M12 16l14 18" stroke="#2E1526" stroke-width="7" stroke-linecap="round"/></g>
+    <path d="M22 16c10 4 16 12 16 22" fill="none" stroke="#2E1526" stroke-width="6" stroke-linecap="round"/></g>
+
+  <!-- robot 3: on top of the window, holding the memory notebook -->
+  <g transform="translate(320 38) scale(.78)"><use href="#bot"/>
+    <path d="M22 14c12 0 22 4 30 12" fill="none" stroke="#2E1526" stroke-width="6" stroke-linecap="round"/>
+    <g transform="translate(58 18) rotate(10)"><rect x="-4" y="-6" width="46" height="36" rx="5" fill="#FBF3F0" stroke="#2E1526" stroke-width="3"/><path d="M6 4h26M6 12h26M6 20h16" stroke="#C5807C" stroke-width="3" stroke-linecap="round"/><path d="M-4 0h-6M-4 10h-6M-4 20h-6" stroke="#2E1526" stroke-width="3" stroke-linecap="round"/></g>
+    <path d="M-22 14c-10 2-18 8-22 16" fill="none" stroke="#2E1526" stroke-width="6" stroke-linecap="round"/></g>
+</svg>
