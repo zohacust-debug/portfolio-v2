@@ -837,6 +837,7 @@
     setTimeout(function () {
       typing.remove();
       addMsg(reply.text, 'bot', reply.links, reply.L);
+      speak(reply.text, reply.L);
       renderChips(reply.chips, reply.L);
       runAct(reply.act);
     }, wait);
@@ -863,6 +864,7 @@
     });
   }
   function startChat() {
+    stopSpeaking();
     log.textContent = '';
     lastTopic = null;
     addMsg(t(TXT.greet), 'bot', null, lang);
@@ -883,6 +885,8 @@
     botInput.focus();
   }
   function closeBot() {
+    stopSpeaking();
+    if (listening && recog) { try { recog.abort(); } catch (e) {} }
     panel.hidden = true;
     bot.classList.remove('open');
     launch.setAttribute('aria-expanded', 'false');
@@ -901,10 +905,100 @@
     e.preventDefault();
     var text = botInput.value.trim();
     if (!text) { botInput.focus(); return; }
+    ask(text);
+  });
+  function ask(text) {
     addMsg(text, 'user');
     botInput.value = '';
     respond(think(text));
-  });
+  }
+
+  /* ---------- 8b. ZohaBot voice ----------
+     Uses the browser's own Web Speech API, so there is still no server and no API key.
+     The microphone turns a spoken question into text (Chrome, Edge and Safari), and the
+     speaker switch reads each answer aloud. Both buttons stay hidden in a browser that
+     cannot do them, and typing always keeps working. */
+  var Recog = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var synth = window.speechSynthesis || null;
+  var voiceBtn = $('#botVoice'), micBtn = $('#botMic');
+  var voicePref = store.get('zh-voice');           // 'on', 'off', or null when never chosen
+  var voiceOn = !!synth && voicePref === 'on';
+  var recog = null, listening = false;
+  var VOICE_TXT = {
+    blocked: 'The microphone is blocked for this site. Allow it from the icon in the address bar and try again, or type your question.',
+    silent: 'I didn\'t hear anything. Press the microphone and ask again, or type your question.',
+    failed: 'Voice input isn\'t working right now. Please type your question instead.'
+  };
+
+  function stopSpeaking() { if (synth) { try { synth.cancel(); } catch (e) {} } }
+  function speak(text, L) {
+    if (!synth || !voiceOn || !window.SpeechSynthesisUtterance) return;
+    stopSpeaking();
+    var u = new SpeechSynthesisUtterance(text.replace(/\s+/g, ' '));
+    u.lang = L === 'ur' ? 'ur-PK' : 'en-US';
+    try { synth.speak(u); } catch (e) {}
+  }
+  function setVoice(on) {
+    voiceOn = !!synth && on;
+    voicePref = voiceOn ? 'on' : 'off';
+    store.set('zh-voice', voicePref);
+    if (!voiceOn) stopSpeaking();
+    updateVoiceBtn();
+  }
+  function updateVoiceBtn() {
+    voiceBtn.setAttribute('aria-pressed', String(voiceOn));
+    voiceBtn.title = voiceOn ? 'Answers are read aloud. Press to mute.' : 'Read answers aloud';
+  }
+  if (synth && window.SpeechSynthesisUtterance) {
+    voiceBtn.hidden = false;
+    updateVoiceBtn();
+    voiceBtn.addEventListener('click', function () { setVoice(!voiceOn); });
+    window.addEventListener('pagehide', stopSpeaking);
+  }
+
+  function setListening(on) {
+    listening = on;
+    micBtn.classList.toggle('listening', on);
+    micBtn.setAttribute('aria-pressed', String(on));
+    micBtn.setAttribute('aria-label', on ? 'Stop listening' : 'Ask by voice');
+    micBtn.title = on ? 'Listening. Press to stop.' : 'Ask by voice';
+    botInput.placeholder = on ? 'Listening…' : t(TEXT.botPlaceholder);
+  }
+  if (Recog && !window.ZH_NO_MIC) {
+    micBtn.hidden = false;
+    micBtn.title = 'Ask by voice';
+    micBtn.addEventListener('click', function () {
+      if (listening) { try { recog.stop(); } catch (e) {} return; }
+      stopSpeaking();
+      var heard = '';
+      recog = new Recog();
+      recog.lang = lang === 'ur' ? 'ur-PK' : 'en-US';
+      recog.interimResults = true;
+      recog.maxAlternatives = 1;
+      recog.onresult = function (e) {
+        var said = '';
+        for (var i = 0; i < e.results.length; i++) said += e.results[i][0].transcript;
+        heard = said.trim();
+        botInput.value = heard;                    // the visitor sees the words as they are recognised
+      };
+      recog.onerror = function (e) {
+        if (e.error === 'aborted') return;
+        var why = e.error === 'not-allowed' || e.error === 'service-not-allowed' ? VOICE_TXT.blocked
+          : e.error === 'no-speech' ? VOICE_TXT.silent : VOICE_TXT.failed;
+        heard = '';
+        botInput.value = '';
+        addMsg(why, 'bot', null, 'en');
+      };
+      recog.onend = function () {
+        setListening(false);
+        if (!heard) return;
+        if (voicePref === null) setVoice(true);    // a spoken question gets a spoken answer
+        ask(heard.slice(0, 200));
+      };
+      try { recog.start(); setListening(true); }
+      catch (err) { setListening(false); addMsg(VOICE_TXT.failed, 'bot', null, 'en'); }
+    });
+  }
 
   /* ---------- 9. Extra motion and micro-interactions ----------
      Each effect has a job: the bar shows reading progress, the typed line says what she
